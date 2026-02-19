@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Custom Request</title>
+    <form action="" method="post">
+        {% csrf_token %}
+        <table border="2" align="center">
+            <tr>
+                <td>SINO</td>
+                <td>Agency Details</td>
+                <td>Todate</td>
+                <td>Details</td>
+                <td>Action</td>
+            </tr>
+               {% for i in request %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.agency.agency_name}}
+                    <br>    
+                    {{i.agency.agency_contact}}
+                <br>    
+                    {{i.agency.agency_email}}
+                <br>    
+                    <img src="{{i.agency.agency_logo.url}}" width="100 alt=">
+                    
+                <img src="{{i.agency.agency_license.url}}" width="100 alt=">    
+                   </td>
+                <td>{{i.customrequest_todate}}</td>
+                <td>{{i.customrequest_details}}</td>
+                <td>{%  if i.customrequest_status == 0 %}
+                    Pending |  |             
+                <br>
+               {% elif i.customrequest_status == 1 %}
+                Accepted |
+                 <a href="{% url 'User:chatpage' i.agency.id %}">Chat</a>
+                {% elif i.customrequest_status == 2 %}
+                 Rejected |
+              {% endif %}
+            </td>
+            </tr>
+                {% endfor %}
+        </table>
+</form>
+</head>
+<body>
+    
+</body>
+</html>

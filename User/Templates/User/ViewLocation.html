@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Location</title>
+    <form action="" method="post">
+         {% csrf_token %}
+         <a href="{% url 'User:HomePage' %}">Home</a>
+        <table border="2" align="center">
+            <tr>
+                <td>SINO</td>
+                <td>State</td>
+                <td>District</td>
+                <td>Place</td>
+                <td>Location Name</td>
+                <td>Photo</td>
+            </tr>
+              {% for i in location %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.location.place.district.state.state_name}}</td>
+                <td>{{i.location.place.district.district_name}}</td>
+                <td>{{i.location.place.place_name}}</td>
+                <td>{{i.location.location_name}}</td>
+                <td><a href="{{i.location.location_photo.url}}">View</a></td>
+            </tr>
+               {% endfor %}
+        </table>
+    </form>
+</head>
+<body>
+    
+</body>
+</html>

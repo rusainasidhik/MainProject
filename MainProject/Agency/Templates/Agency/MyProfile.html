@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <form action="" method="post">
+    {% csrf_token %}
+    <table border="2" align="center" width="350">
+        <tr>
+            <td>Name</td>
+            <td>{{agency.agency_name}}</td>
+        </tr>
+        <tr>
+            <td>Email</td>
+            <td>{{agency.agency_email}}</td>
+        </tr>
+        <tr>
+            <td>Contact</td>
+            <td>{{agency.agency_contact}}</td>
+        </tr>
+        <tr>
+            <td>Address</td>
+            <td>{{agency.agency_address}}</td>
+        </tr>
+        <tr>
+            <td>Logo</td>
+            <td><img src="{{agency.agency_logo.url}}" width="150" alt=""></td>
+        </tr>
+        <tr>
+            <td>Licence</td>
+            <td><img src="{{agency.agency_license.url}}" width="150" alt=""></td>
+        </tr>
+        <tr>
+            <td>District</td>
+            <td>{{agency.place.district.district_name}}</td>
+        </tr>
+        <tr>
+            <td>Place</td>
+            <td>{{agency.place.place_name}}</td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center">
+                <a href="{% url 'Agency:EditProfile' %}">Edit Profile</a>
+                <a href="{% url 'Agency:ChangePassword' %}">Change Password</a>
+            </td>
+        </tr>
+    </table>
+    </form>
+</head>
+<body>
+    
+</body>
+</html>

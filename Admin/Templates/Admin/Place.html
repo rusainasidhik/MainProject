@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place</title>
+    <form action="" method="post">
+        {% csrf_token %}
+        <a href="{% url 'Admin:HomePage' %}">Home</a>
+        <table border="1" align="center">
+            <tr>
+                <td>Country</td>
+                <td><select name="txt_country" id="txt_country" required>
+                        <option value="">--Select--</option>
+                        {% for i in countrydata %}
+                        <option {% if editdata and i.id == editdata.district.state.country.id %} selected {% endif %}
+                            value="{{i.id}}">{{i.country_name}}</option>
+                        {% endfor %}
+                    </select></td>
+            </tr>
+            <tr>
+                <td>State</td>
+                <td><select name="sel_state" id="sel_state" required>
+                        <option value="">--Select--</option>
+                        {% if editdata %}
+                        <option value="{{editdata.district.state.id}}" selected>
+                            {{editdata.district.state.state_name}}
+                        </option>
+                        {% endif %}
+                    </select>
+            </tr>
+            <tr>
+                <td>District</td>
+                <td><select name="sel_district" id="sel_district" required>
+                        <option value="">--Select--</option>
+                         {% if editdata %}
+                        <option value="{{editdata.district.id}}" selected>
+                            {{editdata.district.district_name}}
+                        </option>
+                        {% endif %}
+
+                    </select>
+            </tr>
+            <tr>
+                <td>Place</td>
+                <td><input required type="text" name="txt_place" id="txt_place" value="{{editdata.place_name}}"
+                        placeholder="Enter place"></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="submit" value="{% if editdata %}Update{% else %}Submit{% endif %}">
+                </td>
+            </tr>
+        </table>
+    </form>
+    <table border="2" align="center">
+        <tr>
+            <td>SINO</td>
+            <td>DISTRICT</td>
+            <td>PLACE</td>
+            <td>ACTION</td>
+        </tr>
+        {% for i in placedata %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.district.district_name}}</td>
+            <td>{{i.place_name}}</td>
+            <td><a href="{% url 'Admin:delplace' i.id %}">Delete</a>
+                <a href="{% url 'Admin:editplace' i.id %}">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</head>
+
+<body>
+
+</body>
+
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}");
+    window.location = "{% url 'Admin:Place' %}"
+</script>
+{% endif %}
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    $("#txt_country").change(function () {
+        var cid = $(this).val();
+        var ur = "{% url 'Admin:ajaxstate' %}"
+        $.ajax({
+            url: ur,
+            data: { cid: cid, },
+            success: function (data) {
+                $("#sel_state").html(data);
+            },
+        });
+    });
+</script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    $("#sel_state").change(function () {
+        var did = $(this).val();
+        var ur = "{% url 'Admin:ajaxdistrict' %}"
+        $.ajax({
+            url: ur,
+            data: { did: did, },
+            success: function (data) {
+                $("#sel_district").html(data);
+            },
+        });
+    });
+</script>

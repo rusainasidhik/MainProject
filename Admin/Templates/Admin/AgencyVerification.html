@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agency Verification</title>
+    <form action="" method="post">
+        {% csrf_token %}
+         <a href="{% url 'Admin:HomePage' %}">Home</a>
+        <table border="2" align="center">
+            <tr>        
+                <td>SINO</td>
+                <td>NAME</td>
+                <td>EMAIL</td>
+                <td>CONTACT</td>
+                <td>ADDRESS</td>
+                <td>LOGO</td>
+                <td>LICENSE</td>
+                <td>DISTRICT</td>
+                <td>PLACE</td>
+                <td>ACTION</td>
+            </tr>
+            {% for i in agency %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.agency_name}}</td>
+                <td>{{i.agency_email}}</td>
+                <td>{{i.agency_contact}}</td>
+                <td>{{i.agency_address}}</td>
+                <td><img src="{{i.agency_logo.url}}" width="100 alt="></td>
+                <td><img src="{{i.agency_license.url}}" width="100 alt="></td>
+                <td>{{i.place.district.district_name}}</td>
+                <td>{{i.place.place_name}}</td>
+                <td>
+
+                    {%  if i.agency_status == 0 %}
+                    <a href="{% url 'Admin:acceptrequest' i.id %}">Accept</a>
+                    <a href="{% url 'Admin:rejectrequest' i.id %}">Reject</a>
+                    {% elif i.agency_status == 1 %}
+                    <a href="{% url 'Admin:rejectrequest' i.id %}">Reject</a>
+                    Accepted |
+                    {% elif i.agency_status == 2 %} 
+                    Rejected |
+                    <a href="{% url 'Admin:acceptrequest' i.id %}">Accept</a>
+
+                    {% endif %}
+                </td> 
+            </tr>
+            {% endfor %}
+        </table>
+    </form>
+</head>
+<body>
+    
+</body>
+</html>

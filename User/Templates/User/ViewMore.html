@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View More</title>
+    <form action="" method="post">
+    {% csrf_token %}
+    <table border="2" align="center">
+        <tr>
+            <td colspan="2 " align="center"><img src="{{product.product_photo.url}}" width="150" alt=""></td>          
+        </tr>
+        <tr>
+            <td>Name</td>
+            <td>{{product.product_name}}</td>
+        </tr>
+        <tr>
+            <td>Brand</td>
+            <td>{{product.product_brand}}</td>
+        </tr>
+        <tr>
+            <td>Category</td>
+            <td>{{product.category.category_name}}</td>
+        </tr>
+        <tr>
+            <td>Price</td>
+            <td>{{product.product_price}}</td>
+        </tr>
+        <tr>
+            <td>Details</td>
+            <td>{{product.product_details}}</td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center">
+                
+                <a href="{% url 'User:AddCart' product.id %}">Add To Cart</a> | 
+                <a href="{% url 'User:BuyNow' product.id %}">Buy Now
+                <a href="{% url 'User:viewrating' product.id %}">View Ratings
+
+            </td>
+        </tr>
+    </table>
+    </form>
+    
+</head>
+<body>
+    
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint</title>
+    <form action="" method="post">
+        {% csrf_token %}
+            <a href="{% url 'User:HomePage' %}">Home</a>
+        <table border="2" align="center">
+            <tr>
+                <td>Title</td>
+                <td><input required type="text" name="txt_title" id="txt_title" placeholder="Enter complaint title"></td>
+            </tr>
+            <tr>
+                <td>Description</td>
+                <td><input required type="text" name="txt_description" id="txt_description" placeholder="Enter your description"></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center"><input type="submit" value="Submit"></td>
+            </tr>
+        </table>
+    </form>
+</head>
+<body>
+    
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <form action="" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+     <a href="{% url 'Admin:HomePage' %}">Home</a>
+    <table border="2" align="center">
+        <tr>
+            <td>NAME</td>
+            <td><input required type="text" name="txt_name" id="txt_name" value="{{editdata.product_name}}" title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter" pattern="^[A-Z]+[a-zA-Z ]*$" placeholder="Enter product name"></td>
+        </tr>
+
+        <tr>
+            <td>BRAND</td>
+            <td><input  type="text" name="txt_brand" id="txt_brand" value="{{editdata.product_brand}}" placeholder="Enter brand"></td>
+        </tr>
+        <tr>
+            <td>DETAILS</td>
+            <td><input required type="text" name="txt_details" id="txt_details" value="{{editdata.product_details}}" placeholder="Enter details"></td>
+        </tr>
+        <tr>
+            <td>PHOTO</td>
+            <td><input  type="file" name="file_photo" id="">
+            {% if editdata %}
+            <img src="{{editdata.product_photo.url}}" width="150" alt="">
+            {% endif %}
+            </td>
+        </tr>
+        <tr>
+            <td>PRICE</td>
+            <td><input required type="number" name="num_price" id="num_price" value="{{editdata.product_price}}" placeholder="Enter price"></td>
+        </tr>
+        <tr>
+            <td>CATEGORY</td>
+            <td><select name="txt_category" id="txt_category" required>
+                <option value="">---Select---</option>
+                {% for i in categorydata %}
+                <option 
+                {% if editdata.category.id == i.id %}
+                selected 
+                {% endif %}
+                value="{{i.id}}">{{i.category_name}}</option>
+                {% endfor %}
+            </select></td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center"><input type="submit" value="Submit"></td>
+        </tr>
+    </table>
+    </form>
+    <br>
+    <br>
+    <table border="2" align="center">
+<tr>
+    <td>SINO</td>
+    <td>Product Name</td>
+    <td>Product Brand</td>
+    <td>Product Details</td>
+    <td>Photo</td>
+    <td>Price</td>
+    <td>Category</td>  
+    <td>Action</td>
+</tr>
+{% for i in productdata %}
+<tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.product_name}}</td>
+    <td>{{i.product_brand}}</td>
+    <td>{{i.product_details}}</td>
+    <td><img src="{{i.product_photo.url}}" width="100 alt="></td>
+    <td>{{i.product_price}}</td>
+    <td>{{i.category.category_name}}</td>
+    <td><a href="{% url 'Admin:delproduct' i.id %}">Delete</a>
+        <br>
+        <a href="{% url 'Admin:editproduct' i.id %}">Edit</a>
+        <br> 
+        <a href="{% url 'Admin:Addgallery' i.id %}">Add Gallery</a>
+        <br>
+        <a href="{% url 'Admin:Stock' i.id %}">Add Stock</a>
+    </td>
+</tr>
+    {% endfor %}
+</table>
+
+</head>
+<body>
+    
+</body>
+</html>
+{% if msg %}
+    <script>
+        alert("{{msg}}");
+        window.location="{% url 'Admin:product' %}"
+    </script>
+{% endif %}
+

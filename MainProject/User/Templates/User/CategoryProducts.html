@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ category.category_name }}</title>
+</head>
+<body>
+
+<h2 align="center">{{ category.category_name }} Products</h2>
+
+<!-- FILTER FORM -->
+<form method="post">
+    {% csrf_token %}
+    <table border="1" align="center" cellpadding="8">
+        <tr>
+            <td>
+                <input type="text" name="txt_search" placeholder="Search product">
+            </td>
+
+           
+
+            <td>
+                <select name="sel_sort">
+                    <option value="">--Sort By--</option>
+                    <option value="name_asc">Name A → Z</option>
+                    <option value="name_desc">Name Z → A</option>
+                    <option value="price_low">Price Low → High</option>
+                    <option value="price_high">Price High → Low</option>
+                </select>
+            </td>
+
+            <td>
+                <input type="submit" value="Apply">
+            </td>
+        </tr>
+    </table>
+</form>
+
+<br>
+
+<!-- PRODUCT CARDS -->
+<table align="center" cellpadding="15">
+    <tr>
+        {% for i in products %}
+        <td valign="top">
+            <fieldset style="width:250px;">
+                <legend><b>{{ i.product_name }}</b></legend>
+
+                <p align="center">
+                    <img src="{{ i.product_photo.url }}" width="120">
+                </p>
+
+                <p>
+                    <b>Price:</b> ₹{{ i.product_price }}
+                </p>
+
+                <p align="center">
+                    <a href="{% url 'User:viewmore' i.id %}">Details</a>
+                </p>
+            </fieldset>
+        </td>
+
+        {% if forloop.counter|divisibleby:3 %}
+    </tr><tr>
+        {% endif %}
+        {% empty %}
+        <td colspan="3" align="center">
+            <b>No products found</b>
+        </td>
+        {% endfor %}
+    </tr>
+</table>
+
+</body>
+</html>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'User:CategoryProducts' id %}"
+</script>
+{% endif %}

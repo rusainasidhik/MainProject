@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location</title>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+         <a href="{% url 'Admin:HomePage' %}">Home</a>
+        <table border="2" align="center">
+            <tr>
+                <td>Name</td>
+                <td><input type="text" name="txt_name" id="txt_name" value="{{editdata.location_name}}"
+                required title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter" pattern="^[A-Z]+[a-zA-Z ]*$" placeholder="Enter Location Name"></td>
+            </tr>
+            <tr>
+                <td>Details</td>
+                <td><input type="text" name="txt_details" id="txt_details" value="{{editdata.location_details}}"
+                    required placeholder="Give location details"></td>
+            </tr>
+            <tr>
+                <td>Photo</td>
+                <td><input required type="file" name="file_photo" id="file_photo" value="{{editdata.location_photo}}"></td>
+            </tr>
+             <tr>
+                <td>Country</td>
+                <td><select name="sel_country" id="sel_country" >
+                <option value="">--Select--</option>
+                {% for i in countrydata %}
+                <option 
+                value="{{i.id}}">{{i.country_name}}</option>
+                {% endfor %}
+                </select>
+            </tr>
+           <tr>
+                <td>State</td>
+                <td><select name="sel_state" id="sel_state" >
+                        <option value="">--Select--</option>
+                    </select></td>
+            </tr>
+            <tr>
+                <td>District</td>
+                <td><select name="sel_district" id="sel_district" >
+                        <option value="">--Select--</option>
+                    </select></td>
+            </tr>
+            <tr>
+                <td>Place</td>
+                <td><select name="sel_place" id="sel_place" >
+                        <option value="">--Select--</option>
+                    </select></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center"><input type="submit" value="Submit"></td>
+            </tr>
+        </table>
+            </form>
+
+        <br>
+        <table border="2" align="center">
+            <tr>
+                <td>SINO</td>
+                <td>Name</td>
+                <td>Details</td>
+                <td>Photo</td>
+                <td>Country</td>
+                <td>State</td>
+                <td>District</td>
+                <td>Place</td>
+                <td>Action</td>
+            </tr>
+            {% for i in location %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.location_name}}</td>
+                <td>{{i.location_details}}</td>
+                <td><img src="{{i.location_photo.url}}" width="100 alt="></td>
+                <td>{{i.place.district.state.country.country_name}}</td>
+                <td>{{i.place.district.state.state_name}}</td>
+                <td>{{i.place.district.district_name}}</td>
+                <td>{{i.place.place_name}}</td>
+                <td><a href="{% url 'Admin:dellocation' i.id %}">Delete</a><br>
+                    <a href="{% url 'Admin:Gallery' i.id %}">Add Gallery</a><br>
+                    <a href="{% url 'Admin:editlocation' i.id %}">Edit</a>
+
+                </td>
+            </tr>
+                {% endfor %}
+        </table>
+</head>
+<body>
+    
+</body>
+</html>
+{% if msg %}
+    <script>
+        alert("{{msg}}");
+        window.location="{% url 'Admin:Location' %}"
+    </script>
+{% endif %}
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    $("#sel_country").change(function () {
+        var cid = $(this).val();
+        var ur = "{% url 'Admin:ajaxstate' %}"
+        $.ajax({
+            url: ur,
+            data: { cid: cid, },
+            success: function (data) {
+                $("#sel_state").html(data);
+            },
+        });
+    });
+</script>
+<script>
+    $("#sel_state").change(function () {
+        var did = $(this).val();
+        var ur = "{% url 'Admin:ajaxdistrict' %}"
+        $.ajax({
+            url: ur,
+            data: { did: did, },
+            success: function (data) {
+                $("#sel_district").html(data);
+            },
+        });
+    });
+</script>
+<script>
+    $("#sel_district").change(function () {
+        var did = $(this).val();
+        var ur = "{% url 'Admin:ajaxplace' %}"
+        $.ajax({
+            url: ur,
+            data: { did: did, },
+            success: function (data) {
+                $("#sel_place").html(data);
+            },
+        });
+    });
+</script>

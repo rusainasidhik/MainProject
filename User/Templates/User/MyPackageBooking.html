@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Package Bookings</title>
+</head>
+
+<body>
+
+    <h2 align="center">My Package Bookings</h2>
+
+    <table border="2" align="center" cellpadding="10">
+        <tr>
+            <th>SINO</th>
+            <th>Agency Details</th>
+            <th>Package Details</th>
+            <th>Locations</th>
+            <th>Booking Info</th>
+            <th>Action</th>
+        </tr>
+
+        {% for i in requests %}
+        <tr>
+            <!-- SINO -->
+            <td>{{ forloop.counter }}</td>
+
+            <!-- Agency Details -->
+            <td>
+                <b>Name:</b> {{ i.package.agency.agency_name }} <br>
+                <b>Email:</b> {{ i.package.agency.agency_email }} <br>
+                <b>Contact:</b> {{ i.package.agency.agency_contact }}
+            </td>
+
+            <!-- Package Details -->
+            <td>
+                <b>Package:</b> {{ i.package.package_name }} <br>
+                <b>Details:</b> {{ i.package.package_details }} <br>
+                <b>Amount:</b> ₹{{ i.package.package_amount }} <br>
+                <b>File:</b>
+                <a href="{{ i.package.package_file.url }}" target="_blank">View</a>
+            </td>
+
+            <!-- Locations -->
+            <td>
+                <ul>
+                    {% for p in i.package.tbl_packagebody_set.all %}
+                    <li>{{ p.location.location_name }}</li>
+                    {% empty %}
+                    <li>No locations added</li>
+                    {% endfor %}
+                </ul>
+            </td>
+
+            <!-- Booking Info -->
+            <td>
+                <b>From:</b> {{ i.packagerequest_date }} <br>
+                <b>To:</b> {{ i.packagerequest_todate }} <br>
+                <b>Status:</b> {{ i.packagerequest_status }} <br>
+                <b>Total:</b> ₹{{ i.packagerequest_amount }}
+            </td>
+
+            <!-- Action -->
+            <td>
+                {% if i.packagerequest_status == 1 %}
+                Package Approved |
+                <a href="" onclick="return confirm('Are you sure you want to cancel this booking?');">
+                    Cancel
+                </a> |
+                <a href="{% url 'User:PackagePayment' i.id %}">Pay Advance For Booking confirm..</a> |
+                {% elif i.packagerequest_status == 2 %}
+                Package Rejected |
+                {% else %}
+                <a href="" onclick="return confirm('Are you sure you want to cancel this booking?');">
+                    Cancel
+                </a>
+                {% endif %}
+
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+
+</html>

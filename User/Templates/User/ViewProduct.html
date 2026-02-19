@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Categories</title>
+</head>
+<body>
+
+<h2 align="center">Categories</h2>
+
+<table align="center" cellpadding="20">
+    <tr>
+        {% for c in categorys %}
+        <td valign="top">
+            <fieldset style="width:200px;">
+                <legend align="center"><b>{{ c.category_name }}</b></legend>
+
+                <p align="center">
+                    <a href="{% url 'User:CategoryProducts' c.id %}">
+                        <img src="{{ c.category_photo.url }}" width="150" height="150">
+                    </a>
+                </p>
+
+                <p align="center">
+                    <a href="{% url 'User:CategoryProducts' c.id %}">
+                        View Products
+                    </a>
+                </p>
+            </fieldset>
+        </td>
+
+        {% if forloop.counter|divisibleby:4 %}
+    </tr><tr>
+        {% endif %}
+        {% endfor %}
+    </tr>
+</table>
+
+</body>
+</html>

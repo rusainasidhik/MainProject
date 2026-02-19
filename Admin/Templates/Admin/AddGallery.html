@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Gallery</title>
+    <form action="" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+        <table border="2" align="center">
+            <tr>
+                <td>PHOTO</td>
+                <td><input required type="file" name="file_photo" id=""></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center"><input type="submit" value="Submit"></td>
+            </tr>
+        </table>
+        <br>
+        <br>
+        <table border="2" align="center" width="300">
+            <tr>
+                <td>SINO</td>
+                <td>PHOTO</td>
+                <td>ACTION</td>
+            </tr>
+            {% for i in gallerydata %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td><img src="{{i.gallery_file.url}}" width="100 alt="></td>
+                <td>
+                    {% if i.product %}
+                    <a href="{% url 'Admin:delgallery' i.id %}">Delete</a>
+                    
+                    {%  else  %}
+                    <a href="{% url 'Admin:dellocationgallery' i.id %}">Delete</a>
+                    {% endif %}
+                    </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </form>
+</head>
+<body>
+    
+</body>
+</html>
+
+{% if msg %}
+    <script>
+        alert("{{msg}}");
+        window.location="{% url 'Admin:product' %}"
+    </script>
+{% endif %}
+
+{% if msg1 %}
+    <script>
+        alert("{{msg1}}");
+        window.location="{% url 'Admin:Location' %}"
+    </script>
+{% endif %}

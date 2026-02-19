@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country</title>
+    <form action="" method="post">
+        {% csrf_token %}
+         <a href="{% url 'Admin:HomePage' %}">Home</a>
+        <table border="2" align="center">
+            <tr>
+                <td>Country</td>
+                <td><input required type="text" name="txt_country" id="txt_countrytxt_country" value="{{editdata.country_name}}" placeholder="Enter New Country"></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center"><input type="submit" value="Submit"></td>
+            </tr>
+        </table>
+        <br>
+        <table border="2" align="center">
+            <tr>
+                <td>SINO</td>
+                <td>State</td>
+                <td>Action</td>
+            </tr>
+            {% for i in countrydata %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.country_name}}</td>
+                <td><a href="{% url 'Admin:delcountry' i.id %}">Delete</a>
+                <a href="{% url 'Admin:editcountry' i.id %}">Edit</a>
+                </td>
+                </tr>
+            {% endfor %}
+        </table>
+    </form>
+</head>
+<body>
+    
+</body>
+</html>
+
+{% if msg %}
+    <script>
+        alert("{{msg}}");
+        window.location="{% url 'Admin:Country' %}"
+    </script>
+{% endif %}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category</title>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <table border="2" align="center">
+            <tr>
+                <td>Photo</td>
+                <td><input required type="file" name="file_photo" id=""></td>
+            </tr>
+            <tr>
+                <td>Category</td>
+                <td><input type="text" name="txt_category" id="txt_category" value="{{editdata.category_name}}" required title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter" pattern="^[A-Z]+[a-zA-Z ]*$" placeholder="Enter category"></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center"><input type="submit" value="Submit"></td>
+            </tr>
+        </table>
+    </form>
+    <table border="2" align="center">
+        <tr>
+            <td>SINO</td>
+            <td>PHOTO</td>
+            <td>CATEGORY</td>
+            <td>ACTION</td>
+        </tr>
+        {% for i in category %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td><img src="{{i.category_photo.url}}" width="100 alt="></td>
+            <td>{{i.category_name}}</td>
+            <td><a href="{% url 'Admin:delcategory' i.id %}">Delete</a>
+                <a href="{% url 'Admin:editcategory' i.id %}">Edit</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</head>
+<body>
+    
+</body>
+</html>
+{% if msg %}
+    <script>
+        alert("{{msg}}");
+        window.location="{% url 'Admin:Category' %}"
+    </script>
+{% endif %}

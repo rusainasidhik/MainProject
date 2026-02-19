@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Package</title>
+    <form action="" method="post">
+        <table border="2" align="center">
+            <tr>
+                <td>SINO</td>
+                <td>Name</td>
+                <td>Details</td>
+                <td>Amount</td>
+                <td>File</td>
+                <td>Action</td>
+            </tr>
+            {% for i in package %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.package_name}}</td>
+                <td>{{i.package_details}}</td>
+                <td>{{i.package_amount}}</td>
+                <td><a href="{{i.package_file.url}}">veiw</a></td>
+                <td><a href="{% url 'User:PackageRequest' i.id %}">Book</a></td>
+            </tr>
+               {% endfor %}
+        </table>
+    </form>
+</head>
+<body>
+    
+</body>
+</html>

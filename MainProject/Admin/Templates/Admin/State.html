@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>State</title>
+    <form action="" method="post">
+        {% csrf_token %}
+         <a href="{% url 'Admin:HomePage' %}">Home</a>
+        <table border="2" align="center">
+            <tr>
+            <td>Country</td>
+            <td><select name="txt_country" id="txt_country" required>
+                <option value="">--Select--</option>
+                {% for i in countrydata %}
+                <option 
+                {% if i.id == editdata.country.id %}
+                selected
+                {% endif %}
+                value="{{i.id}}">{{i.country_name}}</option>
+                {% endfor %}
+                </select>
+        </tr>
+            <tr>
+                <td>State</td>
+                <td><input required type="text" name="txt_state" id="txt_state" value="{{editdata.state_name}}" placeholder="Enter New State"></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center"><input type="submit" value="Submit"></td>
+            </tr>
+        </table>
+        <br>
+        <table border="2" align="center">
+            <tr>
+                <td>SINO</td>
+                <td>Country</td>
+                <td>State</td>
+                <td>Action</td>
+            </tr>
+            {% for i in statedata %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.country.country_name}}</td>
+                <td>{{i.state_name}}</td>
+                <td><a href="{% url 'Admin:delstate' i.id %}">Delete</a>
+                <a href="{% url 'Admin:editstate' i.id %}">Edit</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </form>
+</head>
+<body>
+    
+</body>
+</html>
+
+{% if msg %}
+    <script>
+        alert("{{msg}}");
+        window.location="{% url 'Admin:State' %}"
+    </script>
+{% endif %} 

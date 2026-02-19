@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Package Bookings</title>
+</head>
+
+<body>
+
+<h2 align="center">Package Booking Requests</h2>
+
+<table border="2" align="center" cellpadding="10">
+    <tr>
+        <th>SINO</th>
+        <th>User Details</th>
+        <th>Package Details</th>
+        <th>Locations</th>
+        <th>Booking Info</th>
+        <th>Action</th>
+    </tr>
+
+    {% for i in packagebooking %}
+    <tr>
+        <!-- SINO -->
+        <td>{{ forloop.counter }}</td>
+
+        <!-- User Details -->
+        <td>
+            <b>Name:</b> {{ i.user.user_name }} <br>
+            <b>Email:</b> {{ i.user.user_email }} <br>
+            <b>Contact:</b> {{ i.user.user_contact }}
+        </td>
+
+        <!-- Package Details -->
+        <td>
+            <b>{{ i.package.package_name }}</b><br>
+            {{ i.package.package_details }} <br>
+            <b>Amount:</b> ₹{{ i.package.package_amount }}
+        </td>
+
+        <!-- Locations -->
+        <td>
+            <ul>
+            {% for p in i.package.tbl_packagebody_set.all %}
+                <li>{{ p.location.location_name }}</li>
+            {% empty %}
+                <li>No locations</li>
+            {% endfor %}
+            </ul>
+        </td>
+
+        <!-- Booking Info -->
+        <td>
+            <b>From:</b> {{ i.packagerequest_date }} <br>
+            <b>To:</b> {{ i.packagerequest_todate }} <br>
+            <b>Status:</b> {{ i.packagerequest_status }} <br>
+            <b>Total:</b> ₹{{ i.packagerequest_amount }}
+        </td>
+
+        <!-- Action -->
+        <td>
+           {%  if i.packagerequest_status == 0 %}
+                    <a href="{% url 'Agency:approverequest' i.id %}">Approve</a>
+                    <a href="{% url 'Agency:rejectrequest' i.id %}">Reject</a>
+                    {% elif i.packagerequest_status == 1 %}
+                    <a href="{% url 'Agency:rejectrequest' i.id %}">Reject</a>
+                    Approved | 
+                    {% elif i.packagerequest_status == 2 %} 
+                    Rejected |
+                    <a href="{% url 'Agency:approverequest' i.id %}">Approve</a>
+
+                    {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

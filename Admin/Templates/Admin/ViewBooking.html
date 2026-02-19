@@ -1,0 +1,84 @@
+{% load mathfilters %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>- View Bookings</title>
+</head>
+
+<body>
+
+    <table border="1" cellpadding="10" width="100%">
+        {% for b in bookings %}
+
+        <tr style="background:#e8f0ff">
+            <td colspan="6">
+                <strong>Order #:</strong> {{ b.id }} <br>
+                <strong>Date:</strong> {{ b.booking_date }} <br>
+                <strong>Total Order Amount:</strong> ₹{{ b.booking_amount }} <br>
+                <strong>Customer Details:</strong> {{ b.user.user_name }}, {{b.user.user_email}},{{b.user.user_contact}},{{b.user.user_address}}
+            </td>
+        </tr>
+
+        <tr>
+            <th>SNO</th>
+            <th>Photo</th>
+            <th>Product</th>
+            <th>Qty</th>
+            <th>Amount</th>
+            <th>Action</th>
+        </tr>
+
+        {% for c in b.tbl_cart_set.all %}
+      
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>
+                <img src="{{ c.product.product_photo.url }}" width="100">
+            </td>
+            <td>
+                <strong>{{ c.product.product_name }}</strong><br>
+                {{ c.product.product_description }}<br>
+                ₹{{ c.product.product_price }}
+            </td>
+            <td>{{ c.cart_quantity }}</td>
+            <td>
+                ₹{{ c.cart_quantity|mul:c.product.product_price }}
+            </td>
+            <td>
+                {%  if c.cart_status == 2 %}
+                Payment Completed |
+                <a href="{% url 'Admin:orderpack' c.id %}">Order Pack</a><br>
+                {% elif c.cart_status == 3 %}
+                Order Packed |
+                <a href="{% url 'Admin:ordership' c.id %}">Order Ship</a><br>
+                {% elif c.cart_status == 4 %}
+                Order Shipped |
+                <a href="{% url 'Admin:orderfordelivery' c.id %}">Out For Delivery</a><br>
+                {% elif c.cart_status == 5 %}
+                Out for delivery |
+                <a href="{% url 'Admin:delivery' c.id %}">Delivery</a>
+                {% elif c.cart_status == 6 %}
+                Delivered |
+                {% elif c.cart_status == 7 %}
+                Order Cancelled |
+                {% endif %}
+
+            </td>
+
+
+        </tr>
+        {% endfor %}
+
+        {% empty %}
+        <tr>
+            <td colspan="6">No bookings found</td>
+        </tr>
+
+        {% endfor %}
+    </table>
+
+</body>
+
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Request</title>
+    <form action="" method="post">
+        {% csrf_token %}
+         <a href="{% url 'Admin:HomePage' %}">Home</a>
+        <table border="2" align="center">
+            <tr>
+                <td>SINO</td>
+                <td>Agency Details</td>
+                <td>State</td>
+                <td>District</td>
+                <td>Place</td>
+                <td>Location</td>
+                <td>Photo</td>
+                <td>Action</td>
+            </tr>
+            {% for i in locationrequest %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.agency.agency_name}}
+                <br>{{i.agency.agency_email}}
+                <br>{{i.agency.agency_contact}}
+                </td>
+                <td>{{i.place.district.state.state_name}}</td>
+                <td>{{i.place.district.district_name}}</td>
+                <td>{{i.place.place_name}}</td>
+                <td>{{i.locationrequest_details}}</td>
+                <td><a href="{{i.locationrequest_photo.url}}">Photo</a></td>
+                <td>
+
+                    {%  if i.locationrequest_status == 0 %}
+                    <a href="{% url 'Admin:acceptrequest' i.id %}">Accept</a>
+                    <a href="{% url 'Admin:rejectrequest' i.id %}">Reject</a>
+                    {% elif i.locationrequest_status == 1 %}
+                    <a href="{% url 'Admin:rejectrequest' i.id %}">Reject</a>
+                    Accepted |
+                    {% elif i.locationrequest_status == 2 %}
+                    Rejected |
+                    <a href="{% url 'Admin:acceptrequest' i.id %}">Accept</a>
+
+                    {% endif %}
+                </td> 
+            </tr>
+                {% endfor %}
+        </table>
+    </form>
+</head>
+<body>
+    
+</body> 
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Stock</title>
+    <form action="" method="post">
+        {% csrf_token %}
+        <br>
+        <table border="2" align="center">
+            <tr>
+                <td>Stock Quantity</td>
+                <td><input required type="text" name="txt_stock" id=""></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center"><input type="submit" value="Submit"></td>
+            </tr>
+        </table>
+    </form>
+    <br>
+    <table border="2" align="center">
+        <tr>
+            <td>SINO</td>
+            <td>Stock Quantity</td>
+            <td>Stock Date</td>
+            <td>Action</td>
+        </tr>
+        {% for i in stock %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.stock_count}}</td>
+            <td>{{i.stock_date}}</td>
+            <td></td>
+        </tr>
+          {% endfor %}
+    </table>
+</head>
+<body>
+    
+</body>
+</html>
+
+{% if msg %}
+    <script>
+        alert("{{msg}}");
+        window.location="{% url 'Admin:product' %}"
+    </script>
+{% endif %}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Package Location</title>
+    <form action="" method="post">
+            {% csrf_token %}
+    <table border="2" align="center">
+        <tr>
+            <td>State</td>
+            <td><select name="sel_state" id="sel_state" required>
+                <option value="">--Select--</option>
+                {% for i in state %}
+                <option 
+                value="{{i.id}}">{{i.state_name}}</option>
+                {% endfor %}
+                </select></td>
+        </tr>
+        <tr>
+            <td>District</td>
+            <td><select name="sel_district" id="sel_district" required>
+                        <option value="">--Select--</option>
+                    </select></td>
+        </tr>
+        <tr>
+            <td>Place</td>
+            <td><select name="sel_place" id="sel_place" required>
+                        <option value="">--Select--</option>
+                    </select></td>
+        </tr>
+        <tr>
+            <td>Location</td>
+            <td><select name="sel_location" id="sel_location" required>
+                        <option value="">--Select--</option>
+                    </select></td>
+        </tr>
+        <tr>
+            <td>Details</td>
+            <td><input required type="text" name="txt_details" id="txt_details" placeholder="Give your details here"></td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center"><input type="submit" value="Submit"></tr>
+        </tr>
+    </table>
+    </form>
+
+    <br>
+        <table border="2" align="center">
+            <tr>
+                <td>SINO</td>
+                <td>State</td>
+                <td>District</td>
+                <td>Place</td>
+                <td>Details</td>
+                <td>Action</td>
+            </tr>
+            {% for i in packagelocation %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.location.place.district.state.state_name}}</td>
+                <td>{{i.location.place.district.district_name}}</td>
+                <td>{{i.location.place.place_name}}</td>
+                <td>{{i.packagebody_details}}</td>
+                <td><a href="{% url 'Agency:delpackagelocation' i.id %}">Delete</a></td>
+                
+            </tr>
+                {% endfor %}
+        </table>
+</head>
+<body>
+    
+</body>
+</html>
+{% if msg %}
+    <script>
+        alert("{{msg}}");
+        window.location="{% url 'Agency:AddPackagelocation' %}"
+    </script>
+{% endif %}
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    $("#sel_state").change(function () {
+        var did = $(this).val();
+        var ur = "{% url 'Admin:ajaxdistrict' %}"
+        $.ajax({
+            url: ur,
+            data: { did: did, },
+            success: function (data) {
+                $("#sel_district").html(data);
+            },
+        });
+    });
+</script>
+<script>
+    $("#sel_district").change(function () {
+        var did = $(this).val();
+        var ur = "{% url 'Admin:ajaxplace' %}"
+        $.ajax({
+            url: ur,
+            data: { did: did, },
+            success: function (data) {
+                $("#sel_place").html(data);
+            },
+        });
+    });
+</script>
+<script>
+    $("#sel_place").change(function () {
+        var did = $(this).val();
+        var ur = "{% url 'Agency:ajaxlocation' %}"
+        $.ajax({
+            url: ur,
+            data: { did: did, },
+            success: function (data) {
+                $("#sel_location").html(data);
+            },
+        });
+    });
+</script>

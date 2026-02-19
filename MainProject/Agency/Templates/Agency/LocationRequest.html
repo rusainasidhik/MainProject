@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location Request</title>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <table border="2" align="center">
+            <tr>
+                <td>State</td>
+            <td><select name="sel_state" id="sel_state" required>
+                <option value="">--Select--</option>
+                {% for i in state %}
+                <option 
+                value="{{i.id}}">{{i.state_name}}</option>
+                {% endfor %}
+                </select></td>
+            </tr>
+            <tr>
+                <td>District</td>
+            <td><select name="sel_district" id="sel_district" required>
+                        <option value="">--Select--</option>
+                    </select></td>
+            </tr>
+            <tr>
+                 <td>Place</td>
+            <td><select name="sel_place" id="sel_place" required>
+                        <option value="">--Select--</option>
+                    </select></td>
+            </tr>
+            <tr>
+                <td>Location</td>
+            <td><input required type="text" name="txt_location" id="txt_location" placeholder="Enter your location"></td>
+            </tr>
+            <tr>
+                <td>Photo</td>
+                <td><input required type="file" name="file_photo" id="file_photo"></td>
+            </tr>
+           
+            <tr>
+                <td colspan="2" align="center"><input type="submit" value="Submit"></td>
+            </tr>
+        </table>
+    </form>
+    <table border="2" align="center">
+            <tr>
+                <td>SINO</td>
+                <td>State</td>
+                <td>District</td>
+                <td>Place</td>
+                <td>Location</td>
+                <td>Photo</td>
+                <td>Action</td>
+            </tr>
+            {% for i in location %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.place.district.state.state_name}}</td>
+                <td>{{i.place.district.district_name}}</td>
+                <td>{{i.place.place_name}}</td>
+                <td>{{i.locationrequest_details}}</td>
+                <td><a href="{{i.locationrequest_photo.url}}">Photo</a></td>
+                <td><a href="{% url 'Agency:dellocationrequest' i.id %}">Delete</a></td>
+            </tr>
+                {% endfor %}
+        </table>
+</head>
+<body>
+    
+</body>
+</html>
+{% if msg %}
+    <script>
+        alert("{{msg}}");
+        window.location="{% url 'Agency:LocationRequest' %}"
+    </script>
+{% endif %}
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    $("#sel_state").change(function () {
+        var did = $(this).val();
+        var ur = "{% url 'Admin:ajaxdistrict' %}"
+        $.ajax({
+            url: ur,
+            data: { did: did, },
+            success: function (data) {
+                $("#sel_district").html(data);
+            },
+        });
+    });
+</script>
+<script>
+    $("#sel_district").change(function () {
+        var did = $(this).val();
+        var ur = "{% url 'Admin:ajaxplace' %}"
+        $.ajax({
+            url: ur,
+            data: { did: did, },
+            success: function (data) {
+                $("#sel_place").html(data);
+            },
+        });
+    });
+</script>

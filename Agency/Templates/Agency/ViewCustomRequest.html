@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Request</title>
+    <form action="" method="post">
+        {% csrf_token %}
+<table border="2" align="center">
+            <tr>
+                <td>SINO</td>
+                <td>User Details</td>
+                <td>Todate</td>
+                <td>Details</td>
+                <td>Action</td>
+            </tr>
+               {% for i in customrequest %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.user.user_name}}
+                    <br>    
+                    {{i.user.user_contact}}
+                <br>    
+                    {{i.user.user_email}}
+                <br>    
+                 {{i.user.user_address}}
+                <br>    
+                    <img src="{{i.user.user_photo.url}}" width="100 alt=">
+                    
+                   </td>
+                <td>{{i.customrequest_todate}}</td>
+                <td>{{i.customrequest_details}}</td>
+                <td>{%  if i.customrequest_status == 0 %}
+                    <a href="{% url 'Agency:acceptrequest' i.id %}">Accept</a>
+                    <a href="{% url 'Agency:rejectrequest' i.id %}">Reject</a>
+                    {% elif i.customrequest_status == 1 %}
+                    Accepted |
+                    <a href="{% url 'Agency:chatpage' i.user.id %}">Chat</a>
+                    {% elif i.customrequest_status == 2 %} 
+                    Rejected |
+                    
+
+                    {% endif %}</td>
+            </tr>
+                {% endfor %}
+        </table>
+        
+    </form>
+</head>
+<body>
+    
+</body>
+</html>
